@@ -1,65 +1,26 @@
-BatteryLife AI
-Remaining Useful Life (RUL) and Health Monitoring platform for Li-ion Batteries. This project is an enterprise-grade engineering tool designed for fleet managers and battery engineers to predict when batteries will fail and prioritize maintenance.
+# BatteryLife AI
 
-Architecture
-The system consists of three main parts:
+ML-powered **Li-ion battery health monitoring and RUL prediction** platform. Upload battery cycle data to predict Remaining Useful Life (RUL), identify batteries nearing End-of-Life, and generate maintenance recommendations.
 
-Machine Learning Pipeline: Data preprocessing, feature engineering, and model training (saved as Joblib artifacts).
-FastAPI Backend: Serves the trained models and replicates the feature engineering pipeline for incoming data.
-React/Vite Frontend: A production-quality UI tailored for operational monitoring without the clutter of excessive generic dashboard widgets.
-Tech Stack
-Frontend: React 19, Vite, Tailwind CSS v4, Recharts, Lucide React, React Router.
-Backend: Python 3.14+, FastAPI, Uvicorn, Pandas, Numpy, Scikit-Learn, Joblib.
-Machine Learning Models
-The backend leverages models originally trained on NASA-style Li-ion cycling data.
+### Features
 
-Preprocessing & Feature Engineering: The backend exactly mirrors the training pipeline, calculating metrics using a rolling window of 5 cycles:
+* CSV upload and validation
+* RUL prediction and SOH monitoring
+* Healthy / Watch / Near-EOL classification
+* Battery degradation analysis
+* Maintenance recommendations
+* Interactive monitoring dashboard
 
-Capacity Fade Slope: Rate of capacity decrease per cycle.
-Voltage Drop Rate: Rate of mean voltage decrease per cycle.
-Internal Resistance (IR) Proxy: Voltage variability normalized by current.
-Duration Trend: Rolling average of discharge duration.
-Thermal Spread: Difference between max and mean discharge temperature.
-Predictions:
+### Tech Stack
 
-Regression: Support Vector Regression (SVR) is used to predict the numerical Remaining Useful Life (RUL) in cycles.
-Classification: Random Forest Classifier predicts if the battery is "Near-EOL" (End of Life) based on a threshold (RUL ≤ 20).
-Running Locally
-1. Backend (FastAPI)
-Requires Python (tested with 3.14+) and a virtual environment.
+**Frontend:** React, Vite, Tailwind CSS, Recharts
+**Backend:** FastAPI, Python, Pandas, Scikit-learn
+**ML:** Random Forest, SVR, Gradient Boosting
 
-# Navigate to project root
-cd d:\Projects\battery-health-monitoring
+### Workflow
 
-# Create and activate virtual environment
-python -m venv .venv
-.venv\Scripts\activate
+`CSV Upload → Feature Engineering → ML Prediction → Battery Risk Analysis → Health Report`
 
-# Install dependencies
-pip install fastapi uvicorn python-multipart pandas numpy scikit-learn joblib
+Built using NASA-style Li-ion battery cycling data.
 
-# Train the models (if not already trained)
-# This will generate the .joblib files in backend/ml/models/
-python -m ml.train_and_save
-
-# Start the API server
-cd backend
-uvicorn app.main:app --reload --port 8000
-The API will be available at http://localhost:8000.
-
-2. Frontend (React/Vite)
-# Navigate to frontend directory
-cd d:\Projects\battery-health-monitoring\frontend
-
-# Install dependencies
-npm install
-
-# Start the dev server
-npm run dev
-The application will be available at http://localhost:5173.
-
-Usage
-Open the frontend in your browser.
-Navigate to Analyze Data.
-Upload the Battery_RUL_Dataset.csv file.
 The system will validate the file, send it to the backend, run the feature engineering pipeline, generate predictions, and show the analysis report.
