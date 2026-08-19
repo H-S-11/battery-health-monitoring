@@ -1,0 +1,26 @@
+{
+  "best_regressor": "Support Vector Regression",
+  "best_classifier": "Random Forest Classifier",
+  "regressor_needs_scaling": true,
+  "classifier_needs_scaling": false,
+  "feature_columns": [
+    "Cycle",
+    "Voltage_mean",
+    "Voltage_std",
+    "Current_mean",
+    "Current_std",
+    "Temp_mean",
+    "Temp_max",
+    "Temp_Spread",
+    "Duration_s",
+    "SOH",
+    "Cap_Fade_Slope",
+    "Voltage_Drop_Rate",
+    "IR_Proxy",
+    "Duration_Roll_Mean",
+    "SOH_Roll_Std"
+  ],
+  "eol_fraction": 0.7,
+  "near_eol_horizon": 20,
+  "roll_window": 5
+}

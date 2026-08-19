@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1e293b; /* slate-800 */
+  --color-primary-foreground: #f8fafc;
+  
+  --color-secondary: #64748b; /* slate-500 */
+  --color-secondary-foreground: #f8fafc;
+  
+  --color-background: #f1f5f9; /* slate-100 */
+  --color-card: #ffffff;
+  
+  --color-success: #10b981; /* emerald-500 */
+  --color-warning: #f59e0b; /* amber-500 */
+  --color-destructive: #ef4444; /* red-500 */
+  --color-info: #3b82f6; /* blue-500 */
+
+  --font-sans: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-background)] text-slate-900 font-sans antialiased;
+  }
+}
